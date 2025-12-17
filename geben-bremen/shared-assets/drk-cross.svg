@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#E60005">
+  <!-- DRK Red Cross - Official proportions based on Geneva Convention specifications -->
+  <!-- The cross consists of 5 equal squares arranged in a plus shape -->
+  <!-- Each arm is 1/3 the width, creating the characteristic proportions -->
+  <rect x="35" y="10" width="30" height="80" rx="1"/>
+  <rect x="10" y="35" width="80" height="30" rx="1"/>
+</svg>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Geben Bremen - Ein Gespräch über Philanthropie mit dem DRK Bremen">
+  <meta name="theme-color" content="#E60005">
+  <title>Geben Bremen | DRK Bremen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="split-screen">
+    <!-- Left Side: The Cross -->
+    <aside class="left-panel" aria-hidden="true">
+      <div class="cross-wrapper">
+        <svg class="cross" viewBox="0 0 100 100" fill="#E60005">
+          <rect x="35" y="10" width="30" height="80" rx="1"/>
+          <rect x="10" y="35" width="80" height="30" rx="1"/>
+        </svg>
+      </div>
+    </aside>
+
+    <!-- Right Side: The Conversation -->
+    <main class="right-panel">
+      <article class="conversation">
+        <!-- Question 1 -->
+        <div class="dialog-block">
+          <p class="question">
+            "Warum sollte ich jemandem,<br>
+            den ich nicht kenne, Geld geben?"
+          </p>
+          <p class="answer">
+            Sollten Sie nicht.<br>
+            Deshalb: Lernen wir uns kennen.
+          </p>
+        </div>
+
+        <!-- Introduction -->
+        <div class="intro-block">
+          <p class="intro-name">
+            Mein Name ist <strong>Ivo Gruner</strong>.
+          </p>
+          <p class="intro-text">
+            Ich helfe Menschen, die helfen wollen.<br>
+            Ohne Umwege. Ohne Floskeln.
+          </p>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="dialog-block">
+          <p class="question">
+            "Und was passiert, wenn ich<br>
+            auf diesen Button klicke?"
+          </p>
+          <p class="answer">
+            Dann schreiben Sie mir.<br>
+            Ich antworte. Persönlich.<br>
+            Wir reden. Vielleicht passt es.<br>
+            Vielleicht nicht. Beides ist okay.
+          </p>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta-block">
+          <button type="button" class="cta-button" id="openModal">
+            Ich schreibe Ihnen
+          </button>
+        </div>
+
+        <!-- Footer Info -->
+        <footer class="panel-footer">
+          <p class="footer-role">Großspenden & Erbschaften</p>
+          <p class="footer-org">DRK Kreisverband Bremen</p>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <!-- Contact Modal -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button type="button" class="modal-close" id="closeModal" aria-label="Schließen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <h2 id="modalTitle" class="modal-title">Schreiben Sie mir</h2>
+
+      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="contact-form">
+        <div class="form-group">
+          <label for="name">Ihr Name</label>
+          <input type="text" id="name" name="name" required autocomplete="name">
+        </div>
+
+        <div class="form-group">
+          <label for="email">Ihre E-Mail</label>
+          <input type="email" id="email" name="email" required autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <label for="message">Was bewegt Sie? <span class="optional">(optional)</span></label>
+          <textarea id="message" name="message" rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="submit-button">Nachricht senden</button>
+      </form>
+
+      <p class="modal-alternative">
+        Oder schreiben Sie direkt an:<br>
+        <a href="mailto:ivo.gruner@drk-bremen.de?subject=Anfrage%20über%20geben-bremen.de">ivo.gruner@drk-bremen.de</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Modal functionality
+    const modal = document.getElementById('modalOverlay');
+    const openBtn = document.getElementById('openModal');
+    const closeBtn = document.getElementById('closeModal');
+    const firstInput = document.getElementById('name');
+
+    function openModal() {
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => firstInput.focus(), 300);
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+      openBtn.focus();
+    }
+
+    openBtn.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('active')) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>

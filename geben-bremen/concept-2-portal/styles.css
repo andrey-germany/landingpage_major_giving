@@ -1,0 +1,489 @@
+/* ==========================================================================
+   CONCEPT 2: DAS PORTAL
+   Berghain-inspired dark, minimal, exclusive aesthetic
+   ========================================================================== */
+
+/* CSS Custom Properties */
+:root {
+  /* DRK Colors */
+  --drk-red: #E60005;
+  --drk-red-glow: rgba(230, 0, 5, 0.4);
+
+  /* Concept-specific */
+  --black: #0A0A0A;
+  --black-light: #141414;
+  --white: #FFFFFF;
+  --white-muted: rgba(255, 255, 255, 0.7);
+  --white-subtle: rgba(255, 255, 255, 0.4);
+
+  /* Typography */
+  --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 5rem;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-smooth: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 800ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-main);
+  font-weight: 300;
+  color: var(--white);
+  background-color: var(--black);
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   PORTAL LAYER (Initial View)
+   ========================================================================== */
+
+.portal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+  transition:
+    opacity var(--transition-slow),
+    transform var(--transition-slow);
+  z-index: 10;
+}
+
+.portal.hidden {
+  opacity: 0;
+  transform: scale(1.02);
+  pointer-events: none;
+}
+
+/* Glowing Cross */
+.cross-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(40vw, 200px);
+  height: min(40vh, 200px);
+  z-index: 0;
+}
+
+.cross {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 30px var(--drk-red-glow));
+  animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 30px var(--drk-red-glow));
+    opacity: 0.9;
+  }
+  50% {
+    filter: drop-shadow(0 0 50px var(--drk-red-glow));
+    opacity: 1;
+  }
+}
+
+/* Message */
+.message {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-top: min(35vh, 220px);
+}
+
+.headline {
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+  font-weight: 300;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+  margin-bottom: var(--space-xl);
+}
+
+.headline .line {
+  display: block;
+}
+
+.headline .accent {
+  color: var(--white-muted);
+}
+
+/* CTA Button */
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-main);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: transparent;
+  border: 1px solid var(--white-subtle);
+  padding: 1rem 2rem;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-smooth),
+    background-color var(--transition-smooth),
+    transform var(--transition-fast);
+}
+
+.cta-button:hover {
+  border-color: var(--drk-red);
+  background: rgba(230, 0, 5, 0.1);
+}
+
+.cta-button:focus {
+  outline: 2px solid var(--drk-red);
+  outline-offset: 4px;
+}
+
+.cta-button:active {
+  transform: scale(0.98);
+}
+
+.button-icon {
+  display: flex;
+  align-items: center;
+  transition: transform var(--transition-smooth);
+}
+
+.button-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.cta-button:hover .button-icon {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   CONTACT LAYER (Revealed on click)
+   ========================================================================== */
+
+.contact-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+  background-color: var(--black);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--transition-slow),
+    visibility var(--transition-slow);
+  z-index: 5;
+}
+
+.contact-layer.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.contact-content {
+  width: 100%;
+  max-width: 400px;
+  transform: translateY(30px);
+  opacity: 0;
+  transition:
+    transform var(--transition-slow) 200ms,
+    opacity var(--transition-slow) 200ms;
+}
+
+.contact-layer.active .contact-content {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Back Button */
+.back-button {
+  position: absolute;
+  top: var(--space-lg);
+  left: var(--space-lg);
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--white-subtle);
+  color: var(--white-muted);
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.back-button:hover {
+  border-color: var(--white);
+  color: var(--white);
+}
+
+.back-button:focus {
+  outline: 2px solid var(--drk-red);
+  outline-offset: 2px;
+}
+
+.back-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Contact Intro */
+.contact-intro {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.contact-text {
+  font-size: 1.1rem;
+  font-weight: 300;
+  line-height: 1.7;
+  margin-bottom: var(--space-md);
+}
+
+.contact-text strong {
+  font-weight: 500;
+  color: var(--drk-red);
+}
+
+.contact-subtext {
+  font-size: 0.95rem;
+  color: var(--white-muted);
+  line-height: 1.6;
+}
+
+/* Contact Form */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.form-group {
+  position: relative;
+}
+
+.form-group input {
+  width: 100%;
+  font-family: var(--font-main);
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--white);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--white-subtle);
+  padding: var(--space-md) 0 var(--space-sm);
+  transition: border-color var(--transition-smooth);
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--drk-red);
+}
+
+.form-group label {
+  position: absolute;
+  left: 0;
+  top: var(--space-md);
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--white-subtle);
+  pointer-events: none;
+  transition:
+    transform var(--transition-smooth),
+    font-size var(--transition-smooth),
+    color var(--transition-smooth);
+}
+
+.form-group input:focus + label,
+.form-group input:not(:placeholder-shown) + label {
+  transform: translateY(-1.5rem);
+  font-size: 0.75rem;
+  color: var(--white-muted);
+}
+
+/* Submit Button */
+.submit-button {
+  font-family: var(--font-main);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--white);
+  border: none;
+  padding: 1.125rem 2rem;
+  margin-top: var(--space-md);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.submit-button:hover {
+  background: var(--drk-red);
+  color: var(--white);
+}
+
+.submit-button:focus {
+  outline: 2px solid var(--drk-red);
+  outline-offset: 4px;
+}
+
+.submit-button:active {
+  transform: scale(0.98);
+}
+
+/* Alternative Contact */
+.contact-alternative {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--white-subtle);
+}
+
+.contact-alternative span {
+  display: block;
+  margin-bottom: var(--space-sm);
+}
+
+.email-link {
+  color: var(--white-muted);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.email-link:hover {
+  color: var(--drk-red);
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+/* Tablet */
+@media (max-width: 768px) {
+  .cross-container {
+    width: min(50vw, 180px);
+    height: min(50vh, 180px);
+  }
+
+  .message {
+    margin-top: min(40vh, 200px);
+  }
+
+  .headline {
+    font-size: clamp(1.1rem, 5vw, 1.5rem);
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .portal,
+  .contact-layer {
+    padding: var(--space-md);
+  }
+
+  .cross-container {
+    width: min(60vw, 150px);
+    height: min(50vh, 150px);
+  }
+
+  .message {
+    margin-top: min(45vh, 180px);
+  }
+
+  .headline {
+    font-size: 1.1rem;
+    line-height: 1.7;
+  }
+
+  .cta-button {
+    width: 100%;
+    justify-content: center;
+    padding: 1.125rem var(--space-lg);
+  }
+
+  .back-button {
+    top: var(--space-md);
+    left: var(--space-md);
+  }
+
+  .submit-button {
+    width: 100%;
+  }
+}
+
+/* Dark mode preference (already dark, but for consistency) */
+@media (prefers-color-scheme: light) {
+  /* Keep dark regardless of system preference - intentional design choice */
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .cross {
+    animation: none;
+    filter: drop-shadow(0 0 30px var(--drk-red-glow));
+  }
+}
+
+/* Print - redirect users to contact */
+@media print {
+  .portal,
+  .contact-layer {
+    display: none;
+  }
+
+  body::after {
+    content: 'Besuchen Sie geben-bremen.de für Kontaktinformationen.';
+    display: block;
+    padding: 2rem;
+    font-size: 1.2rem;
+    color: black;
+    background: white;
+  }
+}
